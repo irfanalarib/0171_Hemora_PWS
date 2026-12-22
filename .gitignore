@@ -1,0 +1,17 @@
+# Dependensi
+node_modules/
+
+# Konfigurasi rahasia (password database, secret JWT)
+.env
+
+# File unggahan pengguna (surat pengantar)
+uploads/*
+!uploads/.gitkeep
+
+# Log
+npm-debug.log*
+logs/
+
+# Sistem operasi
+.DS_Store
+Thumbs.db

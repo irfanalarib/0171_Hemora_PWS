@@ -27,6 +27,13 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.DATE,
         allowNull: false,
         defaultValue: DataTypes.NOW
+      },
+      // Tidak disimpan di tabel, dihitung setiap kali data dibaca (REQ-22)
+      stok_menipis: {
+        type: DataTypes.VIRTUAL,
+        get() {
+          return this.jumlah_kantong <= this.batas_minimum;
+        }
       }
     },
     {

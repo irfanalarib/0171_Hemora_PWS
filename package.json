@@ -1,33 +1,37 @@
 {
-  "name": "apihemora",
+  "name": "0171_hemora_pws",
   "version": "1.0.0",
-  "description": "REST API untuk aplikasi Android Hemora",
-  "main": "src/app.js",
+  "description": "REST API pengelolaan layanan donor darah (Project Akhir Pengembangan Web Service)",
+  "main": "index.js",
   "scripts": {
-    "start": "node src/app.js",
-    "dev": "nodemon src/app.js"
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "migrate": "sequelize-cli db:migrate",
+    "migrate:undo": "sequelize-cli db:migrate:undo",
+    "seed": "sequelize-cli db:seed:all"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/irfanalarib/0171_API_Hemora.git"
+    "url": "git+https://github.com/irfanalarib/0171_Hemora_PWS.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Muhamad Irfan Al Arib",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/irfanalarib/0171_API_Hemora/issues"
+    "url": "https://github.com/irfanalarib/0171_Hemora_PWS/issues"
   },
-  "homepage": "https://github.com/irfanalarib/0171_API_Hemora#readme",
+  "homepage": "https://github.com/irfanalarib/0171_Hemora_PWS#readme",
   "dependencies": {
     "bcrypt": "^6.0.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
-    "multer": "^2.5.0",
-    "mysql2": "^3.24.6"
+    "pg": "^8.23.1",
+    "sequelize": "^6.37.8"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "sequelize-cli": "^6.6.5"
   }
 }

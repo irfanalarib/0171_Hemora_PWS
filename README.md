@@ -20,7 +20,8 @@ Project ini dikembangkan dari backend project akhir PAM milik saya, [0171_API_He
 | CRUDS Pendonor dan verifikasi | Selesai |
 | CRUDS Stok Darah | Selesai |
 | CRUDS Permintaan Darah dan persetujuan sesuai stok | Selesai |
-| CRUDS Jadwal Donor dan Riwayat Donor | Belum |
+| CRUDS Jadwal Donor | Selesai |
+| CRUDS Riwayat Donor, jeda 60 hari, dan penyesuaian stok | Selesai |
 | Swagger di `/api-docs` | Belum |
 | Deployment Vercel dan Supabase | Belum |
 
@@ -35,7 +36,7 @@ Project ini dikembangkan dari backend project akhir PAM milik saya, [0171_API_He
 ├── models/        # 7 model Sequelize dan relasinya
 ├── routes/        # Endpoint per fitur, digabung di api.js
 ├── seeders/       # Akun Admin awal
-├── utils/         # Validasi, token, pencarian akun, dan kesalahan database
+├── utils/         # Validasi, token, tanggal, dan aturan donor
 ├── index.js       # Entry point
 └── .env.example
 ```
@@ -65,6 +66,14 @@ Semua endpoint diawali `/api`. Selain `/auth`, semuanya memerlukan header `Autho
 | PUT | `/permintaan/{id}/setujui` | Admin |
 | PUT | `/permintaan/{id}/tolak` | Admin |
 | PUT | `/permintaan/{id}/terpenuhi` | Admin |
+| GET | `/jadwal?cari=&tanggal=&status=` | Admin, Pendonor (hanya yang aktif) |
+| GET | `/jadwal/{id}` | Admin, Pendonor (hanya yang aktif) |
+| POST | `/jadwal` | Admin |
+| PUT, DELETE | `/jadwal/{id}` | Admin |
+| GET | `/riwayat?cari=&golongan=&tanggal=&status=` | Admin, Pendonor pemilik |
+| GET | `/riwayat/{id}` | Admin, Pendonor pemilik |
+| POST | `/riwayat` | Admin |
+| PUT, DELETE | `/riwayat/{id}` | Admin |
 
 ## Cara menjalankan
 
@@ -89,3 +98,4 @@ npm run seed
 - Membuat 7 model, relasi, migration, dan seeder Admin.
 - Memindahkan autentikasi, profil, pendonor, stok, dan permintaan darah dari query SQL ke Sequelize.
 - Memperbaiki validasi input, email ganda antartabel, dan penghapusan permintaan yang sedang disetujui.
+- Menambahkan CRUDS Jadwal Donor dan Riwayat Donor beserta pemeriksaan jeda 60 hari dan penyesuaian stok.
